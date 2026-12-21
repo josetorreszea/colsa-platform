@@ -39,17 +39,27 @@ function App() {
         </button>
 
         <Dashboard
-          events={events}
-          onEventCreated={(newEvent) => {
-            setEvents((previous) =>
-              [...previous, newEvent].sort(
-                (a, b) =>
-                  new Date(a.starts_at).getTime() -
-                  new Date(b.starts_at).getTime()
-              )
-            );
-          }}
-        />
+  events={events}
+
+  onEventCreated={(newEvent) => {
+    setEvents((previous) =>
+      [
+        ...previous.filter((e) => e.id !== newEvent.id),
+        newEvent,
+      ].sort(
+        (a, b) =>
+          new Date(a.starts_at).getTime() -
+          new Date(b.starts_at).getTime()
+      )
+    );
+  }}
+
+  onEventDeleted={(deletedId) => {
+    setEvents((previous) =>
+      previous.filter((e) => e.id !== deletedId)
+    );
+  }}
+/>
       </div>
     );
   }
