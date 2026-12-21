@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import Dashboard from "./Dashboard";
-import RSVPButton from "./RSVPButton";
+import EventCard from "./EventCard";
 import type { ColsaEvent } from "./CreateEvent";
+import Landscape from "./Landscape";
+import Navbar from "./Navbar";
+import Community from "./Community";
+import Footer from "./Footer";
 
 
 function App() {
@@ -55,47 +59,12 @@ function App() {
 
       {/* NAVIGATION */}
 
-      <header className="absolute top-0 z-10 w-full text-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-12">
-
-          <a
-            href="#home"
-            className="flex items-center gap-3"
-          >
-            <span className="text-3xl font-black tracking-tight italic">
-              COLSA
-            </span>
-
-            <div className="flex -skew-x-12 gap-1">
-              <div className="h-4 w-3 bg-[#FCD116]" />
-              <div className="h-4 w-2 bg-[#2055ad]" />
-              <div className="h-4 w-2 bg-[#CE1126]" />
-            </div>
-          </a>
-
-          <div className="hidden items-center gap-10 font-medium md:flex">
-            <a href="#home" className="nav-link">
-              Home
-            </a>
-
-            <a href="#events" className="nav-link">
-              Events
-            </a>
-
-            <a href="#community" className="nav-link">
-              Community
-            </a>
-          </div>
-
-          <button
-            onClick={() => setShowDashboard(true)}
-            className="cursor-pointer rounded-full border border-white/60 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:bg-white hover:text-[#500000]"
-          >
-            Officer Dashboard ↗
-          </button>
-
-        </nav>
-      </header>
+<Navbar
+  onDashboard={() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setShowDashboard(true);
+  }}
+/>
 
       {/* HERO SECTION */}
 
@@ -103,6 +72,7 @@ function App() {
         id="home"
         className="hero relative flex min-h-[90vh] items-center justify-center overflow-hidden px-6 text-center text-white"
       >
+        <Landscape />
         <div className="hero-content relative z-10 max-w-5xl">
 
           <div className="mb-8 flex items-center justify-center gap-4">
@@ -194,101 +164,18 @@ function App() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
           {events.map((event) => (
-            <article
-              key={event.id}
-              className="group rounded-3xl border border-[#500000]/10 bg-white p-8 shadow-sm transition-all duration-300"
-            >
-              <div className="mb-6 flex items-center justify-between">
-
-                <span className="rounded-full bg-[#500000]/5 px-4 py-2 text-sm font-semibold">
-                  {new Date(event.starts_at).toLocaleDateString(
-                    "en-US",
-                    {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                      timeZone: "America/Chicago",
-                    }
-                  )}
-                </span>
-
-                <span className="font-bold">
-                  {event.ticket_price === 0
-                    ? "Free"
-                    : `$${Number(event.ticket_price).toFixed(2)}`}
-                </span>
-
-              </div>
-
-              <h3 className="mb-3 text-2xl font-bold">
-                {event.name}
-              </h3>
-
-              <p className="mb-6 leading-relaxed text-neutral-500">
-                {event.description}
-              </p>
-
-              <div className="border-t border-neutral-100 pt-5">
-                <p className="text-sm font-medium">
-                  {event.location}
-                </p>
-
-                <p className="mt-2 text-sm text-neutral-500">
-                  {new Date(event.starts_at).toLocaleTimeString(
-                    "en-US",
-                    {
-                      hour: "numeric",
-                      minute: "2-digit",
-                      timeZone: "America/Chicago",
-                    }
-                  )} CT
-                </p>
-              </div>
-              <RSVPButton
-                eventId={event.id}
-                eventName={event.name}
-              />
-            </article>
+           <EventCard key={event.id} event={event} />
           ))}
 
         </div>
       </section>
 
       {/* COMMUNITY */}
-
-      <section
-        id="community"
-        className="bg-[#500000] px-6 py-28 text-center text-[#fff8eb]"
-      >
-        <p className="mb-6 text-xs tracking-[0.3em] uppercase">
-          Our Community
-        </p>
-
-        <h2 className="font-serif text-5xl md:text-7xl">
-          Aquí hay <span className="italic">casa.</span>
-        </h2>
-
-        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/80">
-          From a shared plate of empanadas to a first salsa
-          lesson, we bring a little piece of Colombia to
-          College Station. Come share your traditions or
-          discover a new one.
-        </p>
-      </section>
+      <Community />
 
       {/* FOOTER */}
 
-      <footer className="flex flex-wrap items-center justify-between gap-4 px-8 py-8">
-        <p className="text-xl font-black italic">COLSA</p>
-
-        <p className="text-sm">
-          Colombian Student Association · Texas A&M University
-        </p>
-
-        <a href="#home" className="font-medium hover:underline">
-          Back to top ↑
-        </a>
-      </footer>
+     <Footer />
 
     </div>
   );
